@@ -3,32 +3,47 @@
   const HAND_Y = 864;
 
   // Each balloon+thread is a single unified element anchored at the star's hand (532, 864)
+  // maxRightRot keeps every balloon strictly inside the right dashed stroke border and bounces back on contact
   const balloons = [
-    { id: 'red', el: document.getElementById('balloon-red'), ampRot: 2.2, ampScale: 0.022, speed: 0.00135, phase: 0.0, boost: 0 },
-    { id: 'orange', el: document.getElementById('balloon-orange'), ampRot: 2.5, ampScale: 0.024, speed: 0.0012, phase: 1.4, boost: 0 },
-    { id: 'green', el: document.getElementById('balloon-green'), ampRot: 2.8, ampScale: 0.02, speed: 0.00145, phase: 2.7, boost: 0 },
-    { id: 'blue', el: document.getElementById('balloon-blue'), ampRot: 2.4, ampScale: 0.023, speed: 0.00128, phase: 3.9, boost: 0 },
-    { id: 'yellow', el: document.getElementById('balloon-yellow'), ampRot: 2.1, ampScale: 0.021, speed: 0.0015, phase: 5.1, boost: 0 },
+    { id: 'red', el: document.getElementById('balloon-red'), ampRot: 2.2, maxRightRot: 2.2, ampScale: 0.02, speed: 0.00135, phase: 0.0, boost: 0 },
+    { id: 'orange', el: document.getElementById('balloon-orange'), ampRot: 2.4, maxRightRot: 0.9, ampScale: 0.022, speed: 0.0012, phase: 1.4, boost: 0 },
+    { id: 'green', el: document.getElementById('balloon-green'), ampRot: 2.6, maxRightRot: 0.4, ampScale: 0.018, speed: 0.00145, phase: 2.7, boost: 0 },
+    { id: 'blue', el: document.getElementById('balloon-blue'), ampRot: 2.4, maxRightRot: 2.4, ampScale: 0.021, speed: 0.00128, phase: 3.9, boost: 0 },
+    { id: 'yellow', el: document.getElementById('balloon-yellow'), ampRot: 2.1, maxRightRot: 1.5, ampScale: 0.019, speed: 0.0015, phase: 5.1, boost: 0 },
   ];
 
   function animateBalloons(time) {
-    for (const b of balloons) {
-      const t = time * b.speed + b.phase;
-      // Rotate & gently stretch/float around the star's hand (532, 864) so balloon + thread move as one piece
-      const rot = Math.sin(t) * b.ampRot + Math.cos(t * 0.65) * 0.7;
-      const scaleY = 1 + Math.sin(t * 1.15) * b.ampScale + b.boost * 0.0025;
-      const scaleX = 1 - Math.sin(t * 1.15) * (b.ampScale * 0.35);
+    // Pause balloon loop when tab is hidden or a modal overlay is covering the screen
+    const modalOpen =
+      envelopeOverlay.classList.contains('visible') ||
+      createWishOverlay.classList.contains('open') ||
+      sharePromptOverlay.classList.contains('open') ||
+      shareSheetOverlay.classList.contains('open');
 
-      if (b.boost > 0.05) {
-        b.boost *= 0.93;
-      } else {
-        b.boost = 0;
+    if (!document.hidden && !modalOpen) {
+      for (const b of balloons) {
+        const t = time * b.speed + b.phase;
+        let rot = Math.sin(t) * b.ampRot + Math.cos(t * 0.65) * 0.6;
+
+        // Bounce back inward when reaching the dashed stroke boundary
+        if (rot > b.maxRightRot) {
+          rot = b.maxRightRot - (rot - b.maxRightRot) * 0.9;
+        }
+
+        const scaleY = 1 + Math.sin(t * 1.15) * b.ampScale + Math.min(b.boost, 18) * 0.0022;
+        const scaleX = 1 - Math.sin(t * 1.15) * (b.ampScale * 0.35);
+
+        if (b.boost > 0.05) {
+          b.boost *= 0.92;
+        } else {
+          b.boost = 0;
+        }
+
+        b.el.setAttribute(
+          'transform',
+          `translate(${HAND_X}, ${HAND_Y}) rotate(${rot.toFixed(2)}) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)}) translate(${-HAND_X}, ${-HAND_Y})`
+        );
       }
-
-      b.el.setAttribute(
-        'transform',
-        `translate(${HAND_X}, ${HAND_Y}) rotate(${rot.toFixed(2)}) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)}) translate(${-HAND_X}, ${-HAND_Y})`
-      );
     }
 
     requestAnimationFrame(animateBalloons);
@@ -156,73 +171,7 @@
     }, 1050);
   }
 
-  // Rhythmic ambient sparkles: ~1 second of sparkle clusters every 3 seconds in random places
-  const ambientSparklesSvg = document.getElementById('ambientSparklesSvg');
-
-  function spawnAmbientCluster() {
-    if (document.hidden) return;
-
-    const ambientColors = ['#F6D967', '#FFF3D6', '#FB8B81', '#6AA5FF', '#FB595C', '#78B861'];
-    const cx = 70 + Math.random() * 684;
-    const cy = 120 + Math.random() * 1580;
-    const count = 4 + Math.floor(Math.random() * 3); // 4-6 sparkles per cluster
-
-    for (let i = 0; i < count; i++) {
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.7;
-      const dist = 18 + Math.random() * 52;
-      const tx = cx + Math.cos(angle) * dist;
-      const ty = cy + Math.sin(angle) * dist - 14;
-      const color = ambientColors[Math.floor(Math.random() * ambientColors.length)];
-      const rot = (Math.random() - 0.5) * 120;
-
-      let el;
-      if (i % 3 !== 2) {
-        el = createPaperStar(cx, cy, 9 + Math.random() * 8, color);
-      } else {
-        el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        el.setAttribute('cx', '0');
-        el.setAttribute('cy', '0');
-        el.setAttribute('r', (3.5 + Math.random() * 3.5).toFixed(1));
-        el.setAttribute('fill', color);
-        el.style.transform = `translate(${cx.toFixed(1)}px, ${cy.toFixed(1)}px) scale(0.4)`;
-      }
-
-      el.style.opacity = '0';
-      el.style.transition =
-        'transform 1000ms cubic-bezier(0.2, 0.85, 0.3, 1), opacity 500ms ease-in-out';
-      ambientSparklesSvg.appendChild(el);
-
-      requestAnimationFrame(() => {
-        el.style.opacity = '0.92';
-        el.style.transform = `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px) scale(1.05) rotate(${rot.toFixed(0)}deg)`;
-      });
-
-      setTimeout(() => {
-        el.style.opacity = '0';
-      }, 500);
-
-      setTimeout(() => {
-        el.remove();
-      }, 1050);
-    }
-  }
-
-  function triggerOneSecondSparkleWave() {
-    if (document.hidden) return;
-    // 5 staggered clusters across 1 second (0ms, 220ms, 440ms, 660ms, 880ms)
-    [0, 220, 440, 660, 880].forEach((delay) => {
-      setTimeout(spawnAmbientCluster, delay);
-    });
-  }
-
-  function startAmbientSparkles() {
-    setTimeout(triggerOneSecondSparkleWave, 400);
-    setInterval(triggerOneSecondSparkleWave, 3000);
-  }
-
-  startAmbientSparkles();
-
-  // 3D scrapbook envelope popup (5 seconds after reveal) & personalized wish sharing
+  // 3D scrapbook envelope popup (3 seconds after reveal) & personalized wish sharing
   const envelopeOverlay = document.getElementById('envelopeOverlay');
   const envelope = document.getElementById('envelope');
   const envCard = document.getElementById('envCard');

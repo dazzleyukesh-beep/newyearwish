@@ -20,12 +20,15 @@
         draggable="false"
       />
 
+      <!-- Scrapbook dashed stroke border matching envelope and card -->
+      <div class="home-stitch" aria-hidden="true"></div>
+
       <!-- Interactive & animated SVG layer aligned 1:1 with the 824x1834 design -->
       <svg
         class="overlay-svg"
         id="overlaySvg"
         viewBox="0 0 824 1834"
-        preserveAspectRatio="xMidYMid slice"
+        preserveAspectRatio="xMidYMid meet"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -53,7 +56,7 @@
           <!-- Red Balloon + Thread -->
           <g class="balloon" id="balloon-red">
             <path d="M 532 864 Q 556 606 580 348" stroke="#4B2730" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <g filter="url(#balloonShadow)" transform="translate(573, 246) rotate(-4)">
+            <g transform="translate(573, 246) rotate(-4)">
               <path d="M 0 -100 C 42 -100, 69 -62, 69 -10 C 69 44, 34 86, 4 98 L 9 107 L -9 107 L -4 98 C -34 86, -69 44, -69 -10 C -69 -62, -42 -100, 0 -100 Z" fill="#FF2E38" />
             </g>
           </g>
@@ -61,7 +64,7 @@
           <!-- Orange Balloon + Thread -->
           <g class="balloon" id="balloon-orange">
             <path d="M 532 864 Q 604 593 671 322" stroke="#4B2730" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <g filter="url(#balloonShadow)" transform="translate(690, 234) rotate(12)">
+            <g transform="translate(690, 234) rotate(12)">
               <path d="M 0 -88 C 46 -88, 75 -52, 75 -6 C 75 40, 38 76, 4 86 L 9 95 L -9 95 L -4 86 C -38 76, -75 40, -75 -6 C -75 -52, -46 -88, 0 -88 Z" fill="#FF8214" />
             </g>
           </g>
@@ -69,7 +72,7 @@
           <!-- Green Balloon + Thread -->
           <g class="balloon" id="balloon-green">
             <path d="M 532 864 Q 615 643 694 423" stroke="#4B2730" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <g filter="url(#balloonShadow)" transform="translate(720, 333) rotate(16)">
+            <g transform="translate(720, 333) rotate(16)">
               <path d="M 0 -92 C 45 -92, 74 -55, 74 -8 C 74 41, 36 80, 4 90 L 9 99 L -9 99 L -4 90 C -36 80, -74 41, -74 -8 C -74 -55, -45 -92, 0 -92 Z" fill="#42B834" />
             </g>
           </g>
@@ -77,7 +80,7 @@
           <!-- Blue Balloon + Thread -->
           <g class="balloon" id="balloon-blue">
             <path d="M 532 864 Q 533 668 534 473" stroke="#4B2730" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <g filter="url(#balloonShadow)" transform="translate(503, 378) rotate(-18)">
+            <g transform="translate(503, 378) rotate(-18)">
               <path d="M 0 -98 C 46 -98, 76 -58, 76 -8 C 76 44, 38 85, 4 96 L 9 105 L -9 105 L -4 96 C -38 85, -76 44, -76 -8 C -76 -58, -46 -98, 0 -98 Z" fill="#2B7FFF" />
             </g>
           </g>
@@ -85,7 +88,7 @@
           <!-- Yellow Balloon + Thread -->
           <g class="balloon" id="balloon-yellow">
             <path d="M 532 864 Q 586 694 637 525" stroke="#4B2730" stroke-width="3.8" stroke-linecap="round" fill="none" />
-            <g filter="url(#balloonShadow)" transform="translate(652, 420) rotate(8)">
+            <g transform="translate(652, 420) rotate(8)">
               <path d="M 0 -104 C 46 -104, 76 -62, 76 -10 C 76 46, 38 90, 4 102 L 9 111 L -9 111 L -4 102 C -38 90, -76 46, -76 -10 C -76 -62, -46 -104, 0 -104 Z" fill="#FFD41F" />
             </g>
           </g>
@@ -483,16 +486,6 @@
           <p class="share-status" id="shareSheetStatus" aria-live="polite"></p>
         </div>
       </div>
-
-      <!-- Continuous minimal ambient sparkles layer (visible before & after reveal) -->
-      <svg
-        class="ambient-sparkles-svg"
-        id="ambientSparklesSvg"
-        viewBox="0 0 824 1834"
-        preserveAspectRatio="xMidYMid slice"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      ></svg>
     </div>
   </main>
 
