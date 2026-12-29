@@ -12,6 +12,9 @@ body {
   width: 100%;
   height: 100%;
   background-color: #ccbaa0;
+  background-image: url('Assets/kraft-tile.png');
+  background-repeat: repeat;
+  background-size: 200px 160px;
   overflow: hidden;
   font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
 }
@@ -22,10 +25,9 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #ccbaa0;
 }
 
-/* Full device width & height; artwork stays centered at 100% height with no top/bottom crop */
+/* Full device width & height; artwork stays centered at 100% height with seamless kraft texture */
 .card {
   position: relative;
   width: 100%;
@@ -35,6 +37,9 @@ body {
   user-select: none;
   cursor: pointer;
   background-color: #ccbaa0;
+  background-image: url('Assets/kraft-tile.png');
+  background-repeat: repeat;
+  background-size: 200px 160px;
 }
 
 .bg-image {

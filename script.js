@@ -213,8 +213,10 @@
 
   let popupTimerId = null;
   let envelopeOpened = false;
-  let currentShareName = 'Friend';
-  let currentShareMsg = 'Wish you Happy New Year my dear.';
+  let receivedName = 'Friend';
+  let receivedMsg = 'Wish you Happy New Year my dear.';
+  let outgoingName = 'Friend';
+  let outgoingMsg = 'Wish you Happy New Year my dear.';
 
   function toTitleCase(name) {
     return name
@@ -228,9 +230,17 @@
   function applyPersonalization(rawName, rawMsg) {
     const cleanName = toTitleCase(rawName || 'Friend') || 'Friend';
     const cleanMsg = (rawMsg || 'Wish you Happy New Year my dear.').trim() || 'Wish you Happy New Year my dear.';
-    currentShareName = cleanName;
-    currentShareMsg = cleanMsg;
     dearTextEl.textContent = `Dear ${cleanName}`;
+    envFrontTitleEl.textContent = `For ${cleanName}`;
+    wishMessageTextEl.textContent = cleanMsg;
+    previewShareBtn.textContent = `Share with ${cleanName}`;
+  }
+
+  function applyPreviewCard(rawName, rawMsg) {
+    const cleanName = toTitleCase(rawName || 'Friend') || 'Friend';
+    const cleanMsg = (rawMsg || 'Wish you Happy New Year my dear.').trim() || 'Wish you Happy New Year my dear.';
+    outgoingName = cleanName;
+    outgoingMsg = cleanMsg;
     envFrontTitleEl.textContent = `For ${cleanName}`;
     wishMessageTextEl.textContent = cleanMsg;
     previewShareBtn.textContent = `Share with ${cleanName}`;
@@ -297,11 +307,15 @@
   const hasSharedWish = Boolean(decodedWish || urlParams.has('to'));
 
   if (decodedWish) {
-    applyPersonalization(decodedWish.name, decodedWish.msg);
+    receivedName = toTitleCase(decodedWish.name || 'Friend') || 'Friend';
+    receivedMsg = (decodedWish.msg || 'Wish you Happy New Year my dear.').trim() || 'Wish you Happy New Year my dear.';
+    applyPersonalization(receivedName, receivedMsg);
   } else if (urlParams.has('to')) {
-    applyPersonalization(urlParams.get('to'), urlParams.get('msg'));
+    receivedName = toTitleCase(urlParams.get('to') || 'Friend') || 'Friend';
+    receivedMsg = (urlParams.get('msg') || 'Wish you Happy New Year my dear.').trim() || 'Wish you Happy New Year my dear.';
+    applyPersonalization(receivedName, receivedMsg);
   } else {
-    applyPersonalization('Friend', 'Wish you Happy New Year my dear.');
+    applyPersonalization(receivedName, receivedMsg);
     // Direct visit without a shared wish: reveal scene & open creator immediately
     isRevealed = true;
     card.classList.add('revealed');
@@ -350,7 +364,18 @@
   }
 
   function closeEnvelopeOverlay() {
+    const wasPreview = envelope.classList.contains('is-preview');
     envelopeOverlay.classList.remove('visible');
+
+    if (wasPreview) {
+      // Restore the user's own received envelope/card content after closing a preview
+      setTimeout(() => {
+        envelope.classList.remove('is-preview');
+        applyPersonalization(receivedName, receivedMsg);
+      }, 250);
+      return;
+    }
+
     if (envelopeOpened) {
       setTimeout(() => {
         sharePromptOverlay.classList.add('open');
@@ -406,21 +431,22 @@
   previewWishBtn.addEventListener('click', () => {
     const name = friendNameInput.value.trim() || 'Friend';
     const msg = friendMsgInput.value.trim() || 'Wish you Happy New Year my dear.';
-    applyPersonalization(name, msg);
+    applyPreviewCard(name, msg);
     createWishOverlay.classList.remove('open');
     showEnvelopePopup(true);
   });
 
   previewShareBtn.addEventListener('pointerdown', (e) => {
     e.stopPropagation();
-    openShareSheet(currentShareName, currentShareMsg);
+    openShareSheet(outgoingName, outgoingMsg);
   });
 
   createWishForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = toTitleCase(friendNameInput.value) || 'Friend';
     const msg = friendMsgInput.value.trim() || 'Wish you Happy New Year my dear.';
-    applyPersonalization(name, msg);
+    outgoingName = name;
+    outgoingMsg = msg;
     createWishOverlay.classList.remove('open');
     openShareSheet(name, msg);
   });
@@ -435,13 +461,13 @@
 
   shareInstagramBtn.addEventListener('pointerdown', async (e) => {
     e.stopPropagation();
-    const shareText = `Happy New Year ${currentShareName}! I made a special card for you: ${shareCodeInput.value}`;
+    const shareText = `Happy New Year ${outgoingName}! I made a special card for you: ${shareCodeInput.value}`;
     await copyToClipboard(shareText);
     if (navigator.share) {
       try {
         await navigator.share({
-          title: `Happy New Year, ${currentShareName}!`,
-          text: currentShareMsg,
+          title: `Happy New Year, ${outgoingName}!`,
+          text: outgoingMsg,
           url: shareCodeInput.value,
         });
         return;
