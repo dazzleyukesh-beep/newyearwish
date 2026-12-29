@@ -1,0 +1,1049 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #241e19;
+  overflow: hidden;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+}
+
+.stage {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile-first container matching the 824x1834 design */
+.card {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-width: calc(100dvh * (824 / 1834));
+  max-height: 100dvh;
+  aspect-ratio: 824 / 1834;
+  overflow: hidden;
+  user-select: none;
+  cursor: pointer;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+/* On narrow mobile screens, fill full viewport cleanly */
+@media (max-width: 520px) {
+  .card {
+    max-width: 100vw;
+    width: 100vw;
+    height: 100dvh;
+    box-shadow: none;
+  }
+}
+
+.bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ambient-sparkles-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.balloon {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Richer saturation for the home screen star and balloons */
+.star-dance-group image {
+  filter: saturate(1.42) contrast(1.03);
+}
+
+#balloonsGroup {
+  filter: saturate(1.1);
+}
+
+/* Star eye blink (body kept static) */
+.star-eye {
+  transform-box: fill-box;
+  transform-origin: center center;
+  animation: starBlink 4.2s ease-in-out infinite;
+}
+
+@keyframes starBlink {
+
+  0%,
+  44%,
+  49%,
+  53%,
+  58%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  46.5%,
+  55.5% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* Hand-scribble SVG heart strokes (continuous loop) */
+.scribble-path {
+  fill: none;
+  stroke: #4B2730;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 290;
+  stroke-dashoffset: 290;
+}
+
+.scribble-1 {
+  stroke-width: 6.5;
+  animation: scribbleLoop 3.6s cubic-bezier(0.32, 0.04, 0.24, 1) 0.1s infinite;
+}
+
+.scribble-1-pass2 {
+  stroke-width: 3.6;
+  opacity: 0.72;
+  animation: scribbleLoop 3.6s cubic-bezier(0.32, 0.04, 0.24, 1) 0.45s infinite;
+}
+
+.scribble-2 {
+  stroke-width: 5.5;
+  animation: scribbleLoop 3.6s cubic-bezier(0.32, 0.04, 0.24, 1) 0.8s infinite;
+}
+
+.scribble-2-pass2 {
+  stroke-width: 3.1;
+  opacity: 0.72;
+  animation: scribbleLoop 3.6s cubic-bezier(0.32, 0.04, 0.24, 1) 1.15s infinite;
+}
+
+@keyframes scribbleLoop {
+  0% {
+    stroke-dashoffset: 290;
+    opacity: 0.15;
+  }
+
+  38% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  72% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  90%,
+  100% {
+    stroke-dashoffset: -290;
+    opacity: 0;
+  }
+}
+
+/* "Dear Akshita" text positioned on the lined paper below "Happy New Year" */
+.dear-text {
+  position: absolute;
+  left: 59%;
+  top: 81%;
+  transform: rotate(-7.5deg);
+  transform-origin: left center;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-weight: 400;
+  font-size: clamp(20px, 6.2vw, 31px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #1e1815;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.card.revealed .dear-text {
+  animation: textFadeIn 0.9s ease-out 0.35s forwards;
+}
+
+/* Full-page scrapbook scribble cover */
+.scribble-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.85s ease-out 0.15s, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cover-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cover-scribble {
+  stroke-dasharray: 4200;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.85s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease-out;
+}
+
+.scribble-cover.revealing {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.scribble-cover.revealing .cover-scribble {
+  stroke-dashoffset: -4200;
+  opacity: 0;
+}
+
+.scribble-cover.revealing .scribble-delay-1 {
+  transition-delay: 0s;
+}
+
+.scribble-cover.revealing .scribble-delay-2 {
+  transition-delay: 0.08s;
+}
+
+.scribble-cover.revealing .scribble-delay-3 {
+  transition-delay: 0.16s;
+}
+
+.cover-prompt {
+  position: relative;
+  z-index: 2;
+  background: #fdf3dc;
+  border: 2px dashed rgba(75, 39, 48, 0.35);
+  padding: 12px 28px 10px;
+  border-radius: 4px;
+  transform: rotate(-4deg);
+  box-shadow: 0 8px 22px rgba(52, 34, 24, 0.22);
+  animation: promptFloat 2.4s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 0.35s ease-out, transform 0.4s ease-out;
+}
+
+.scribble-cover.revealing .cover-prompt {
+  opacity: 0;
+  transform: rotate(-4deg) scale(0.85);
+}
+
+.cover-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(3deg);
+  width: 68px;
+  height: 20px;
+  background: rgba(106, 165, 255, 0.82);
+  background-image: radial-gradient(#ffffff 18%, transparent 20%);
+  background-size: 12px 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+.cover-label {
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: clamp(24px, 7vw, 34px);
+  color: #4B2730;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+}
+
+@keyframes promptFloat {
+
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-3deg) translateY(-6px);
+  }
+}
+
+@media (min-width: 521px) {
+  .dear-text {
+    font-size: clamp(20px, 3.1dvh, 32px);
+  }
+}
+
+@keyframes textFadeIn {
+  from {
+    opacity: 0;
+    transform: rotate(-7.5deg) translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: rotate(-7.5deg) translateY(0);
+  }
+}
+
+/* Blurred backdrop & 3D scrapbook envelope popup */
+.envelope-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(34, 24, 18, 0.44);
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-in-out, backdrop-filter 0.3s ease-in-out, -webkit-backdrop-filter 0.3s ease-in-out;
+}
+
+.envelope-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.envelope-scene {
+  width: 292px;
+  height: 186px;
+  perspective: 1200px;
+  transform: scale(0.42) translateY(48px);
+  opacity: 0;
+}
+
+.envelope-overlay.visible .envelope-scene {
+  animation: envFastOvershoot 0.38s ease-in-out forwards;
+}
+
+/* Very fast pop-up with overshoot and ease-in-out settle */
+@keyframes envFastOvershoot {
+  0% {
+    opacity: 0;
+    transform: scale(0.42) translateY(48px) rotate(-5deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.13) translateY(-10px) rotate(1.6deg);
+  }
+  84% {
+    opacity: 1;
+    transform: scale(0.96) translateY(3px) rotate(-0.7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.52s ease-in-out;
+}
+
+/* Step 1: Turn the envelope to the back side */
+.envelope.flipped {
+  transform: rotateY(180deg);
+}
+
+.env-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 5px;
+}
+
+/* Front of envelope: kraft scrapbook collage with red, blue & transparent airmail stripes */
+.env-front {
+  padding: 10px;
+  background-color: #d7a774;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c9383c 0px,
+    #c9383c 9px,
+    transparent 9px,
+    transparent 18px,
+    #274b8f 18px,
+    #274b8f 27px,
+    transparent 27px,
+    transparent 36px
+  );
+  box-shadow: 0 18px 40px rgba(24, 15, 10, 0.44);
+}
+
+.env-kraft-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: #d7a774;
+  background-image:
+    radial-gradient(rgba(96, 60, 28, 0.08) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 232, 198, 0.25), rgba(168, 114, 62, 0.16));
+  background-size: 16px 16px, 100% 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  color: #3b2416;
+}
+
+.env-kraft-stitch {
+  position: absolute;
+  inset: 7px;
+  border: 1.8px dashed rgba(59, 36, 22, 0.42);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.env-sticker-book {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  width: 78px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.env-note-patch {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 64px;
+  padding: 4px 4px 6px;
+  background: #cfa06b;
+  border-left: 1.5px dashed rgba(59, 36, 22, 0.35);
+  box-shadow: -2px 2px 6px rgba(59, 36, 22, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.env-bulb {
+  width: 30px;
+  height: 36px;
+}
+
+.env-note-tag {
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #3b2416;
+}
+
+.env-flower-left {
+  position: absolute;
+  bottom: 0;
+  left: 4px;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+}
+
+.env-flower-right {
+  position: absolute;
+  bottom: 0;
+  right: 4px;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+}
+
+.env-front-title {
+  position: relative;
+  z-index: 2;
+  font-size: 34px;
+  line-height: 1.5;
+  margin-right: 24px;
+}
+
+.env-front-sub {
+  position: relative;
+  z-index: 2;
+  font-size: 20px;
+  opacity: 0.78;
+  line-height: 1.5;
+  margin-right: 24px;
+}
+
+/* Back of envelope (revealed on flip) */
+.env-back {
+  transform: rotateY(180deg);
+  transform-style: preserve-3d;
+}
+
+.env-back-base {
+  position: absolute;
+  inset: 0;
+  background: #cfa06d;
+  border: 2px solid #b58554;
+  border-radius: 5px;
+  box-shadow: 0 18px 40px rgba(24, 15, 10, 0.44);
+  transform: translateZ(0px);
+}
+
+/* Pocket folds on back */
+.env-pocket {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 5px;
+  overflow: hidden;
+  pointer-events: none;
+  transform: translateZ(2px);
+}
+
+.env-pocket::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top right, #dfb483 49.5%, transparent 50%),
+    linear-gradient(to top left, #d9ab78 49.5%, transparent 50%);
+  background-size: 50% 100%;
+  background-position: left, right;
+  background-repeat: no-repeat;
+}
+
+.env-pocket::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  background: #e5bd8f;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  border-top: 1px solid rgba(130, 92, 54, 0.35);
+}
+
+/* Top triangular flap */
+.env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  z-index: 5;
+  transform-origin: top center;
+  transform: translateZ(4px) rotateX(0deg);
+  transition: transform 0.46s ease-in-out, z-index 0s linear 0.2s;
+  pointer-events: none;
+}
+
+.env-flap-shape {
+  width: 100%;
+  height: 100%;
+  background: #e3b98a;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 3px 4px rgba(60, 40, 20, 0.22));
+}
+
+/* Step 2: Open the top flap (pushed behind in Z so it never covers the emerging card) */
+.envelope.flap-open .env-flap {
+  z-index: 1;
+  transform: translateZ(-4px) rotateX(175deg);
+}
+
+/* Kawaii stitched card inside envelope */
+.env-card {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  height: 158px;
+  z-index: 2;
+  padding: 20px 18px 18px;
+  background: #fcf9f2;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(36, 22, 14, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(12px) translateZ(1px) scale(0.92);
+  transition:
+    transform 0.65s ease-in-out,
+    opacity 0.35s ease-in-out,
+    height 0.6s ease-in-out;
+}
+
+/* Hand-stitched dashed border matching card reference */
+.env-card-stitch {
+  position: absolute;
+  inset: 7px;
+  border: 1.8px dashed #3a2d28;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+/* Step 3: Card slides out cleanly IN FRONT of both pocket and opened flap */
+.envelope.card-out .env-card {
+  z-index: 20;
+  opacity: 1;
+  height: 292px;
+  transform: translateY(-84px) translateZ(44px) scale(1.06);
+  box-shadow: 0 22px 48px rgba(24, 15, 10, 0.42);
+  cursor: default;
+}
+
+.card-doodle {
+  width: 124px;
+  height: 92px;
+  margin-bottom: 24px;
+  transform-origin: center 75%;
+  animation: jingleDance 1.07s ease-in-out infinite;
+}
+
+@keyframes jingleDance {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-5px) rotate(-6deg) scale(1.03);
+  }
+  50% {
+    transform: translateY(1px) rotate(0deg) scale(0.98);
+  }
+  75% {
+    transform: translateY(-5px) rotate(6deg) scale(1.03);
+  }
+}
+
+.wish-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: transparent;
+  color: rgba(58, 45, 40, 0.65);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.wish-message {
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: clamp(24px, 6.5vw, 30px);
+  line-height: 1.5;
+  color: #241b18;
+  letter-spacing: 0.02em;
+}
+
+/* Top-right message button */
+.msg-trigger-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 18;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fdf3dc;
+  border: 2px dashed rgba(75, 39, 48, 0.45);
+  box-shadow: 0 6px 16px rgba(42, 26, 18, 0.25);
+  color: #FB595C;
+  font-size: 20px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.75);
+  transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.card.revealed .msg-trigger-btn {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.msg-trigger-btn:active {
+  transform: scale(0.92);
+}
+
+/* Bottom-right "Wish my friend" secondary underlined text button */
+.wish-friend-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  z-index: 18;
+  transform: translateY(14px);
+  padding: 4px 8px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: clamp(21px, 5.8vw, 25px);
+  line-height: 1.4;
+  color: #4B2730;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease-in-out, transform 0.45s ease-in-out;
+}
+
+.card.revealed .wish-friend-btn {
+  opacity: 0.9;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Post-card "Wish My Friend" prompt dialog */
+.share-prompt-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(34, 24, 18, 0.46);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.share-prompt-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.share-prompt-card {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  padding: 40px 24px 36px;
+  background: #fcf9f2;
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(24, 15, 10, 0.44);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  color: #3a2d28;
+  transform: scale(0.88) translateY(14px);
+  transition: transform 0.36s ease-in-out;
+}
+
+.share-prompt-overlay.open .share-prompt-card {
+  transform: scale(1) translateY(0);
+}
+
+.share-prompt-desc {
+  font-size: 25px;
+  line-height: 1.5;
+  color: #3a2d28;
+}
+
+.share-prompt-btn {
+  width: 100%;
+}
+
+/* Create & send wish modal */
+.create-wish-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(34, 24, 18, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.create-wish-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.create-card {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  padding: 24px 20px 20px;
+  background: #fcf9f2;
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(24, 15, 10, 0.44);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  color: #3a2d28;
+  transform: scale(0.88) translateY(16px);
+  transition: transform 0.38s ease-in-out;
+}
+
+.create-wish-overlay.open .create-card {
+  transform: scale(1) translateY(0);
+}
+
+.create-title {
+  font-size: 30px;
+  line-height: 1.3;
+  text-align: center;
+  color: #4B2730;
+  margin-bottom: 2px;
+}
+
+.create-label {
+  font-size: 20px;
+  line-height: 1.2;
+  color: #4B2730;
+}
+
+.create-input,
+.create-textarea {
+  width: 100%;
+  padding: 7px 10px;
+  background: #fdf6e7;
+  border: 1.5px solid rgba(75, 39, 48, 0.3);
+  border-radius: 6px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: 21px;
+  line-height: 1.35;
+  color: #1e1815;
+  outline: none;
+}
+
+.create-input:focus,
+.create-textarea:focus {
+  border-color: #FB595C;
+}
+
+#friendNameInput {
+  margin-bottom: 18px;
+}
+
+.create-textarea {
+  resize: none;
+}
+
+.share-status {
+  min-height: 20px;
+  font-size: 18px;
+  line-height: 1.2;
+  color: #3f7a38;
+  text-align: center;
+}
+
+.create-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.create-btn-secondary,
+.create-btn-primary {
+  flex: 1;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: 22px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.create-btn-secondary {
+  background: #f3e3c3;
+  border: 1.5px dashed rgba(75, 39, 48, 0.4);
+  color: #4B2730;
+}
+
+.create-btn-primary {
+  background: #FB595C;
+  border: 1.5px solid #d94346;
+  color: #fffaf2;
+}
+
+/* "Share with friend" button inside previewed card */
+.preview-share-btn {
+  display: none;
+  margin-top: 12px;
+  padding: 5px 18px 4px;
+  background: #FB595C;
+  border: 1.5px solid #d94346;
+  border-radius: 8px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: 21px;
+  line-height: 1.3;
+  color: #fffaf2;
+  cursor: pointer;
+}
+
+.envelope.is-preview .preview-share-btn {
+  display: inline-block;
+}
+
+.envelope.is-preview.card-out .env-card {
+  height: 334px;
+  transform: translateY(-96px) translateZ(44px) scale(1.06);
+}
+
+/* Share options modal (WhatsApp, Instagram, Message, Copy Code) */
+.share-sheet-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 27;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(34, 24, 18, 0.5);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.share-sheet-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.share-sheet-card {
+  position: relative;
+  width: 100%;
+  max-width: 310px;
+  padding: 26px 20px 22px;
+  background: #fcf9f2;
+  border-radius: 14px;
+  box-shadow: 0 22px 48px rgba(24, 15, 10, 0.44);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  color: #3a2d28;
+  transform: scale(0.9) translateY(14px);
+  transition: transform 0.35s ease-in-out;
+}
+
+.share-sheet-overlay.open .share-sheet-card {
+  transform: scale(1) translateY(0);
+}
+
+.share-code-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-code-input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  background: #fdf6e7;
+  border: 1.5px solid rgba(75, 39, 48, 0.3);
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 12px;
+  color: #3a2d28;
+  outline: none;
+}
+
+.share-copy-btn {
+  padding: 5px 14px;
+  background: #f3e3c3;
+  border: 1.5px dashed rgba(75, 39, 48, 0.45);
+  border-radius: 6px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  color: #4B2730;
+  cursor: pointer;
+}
+
+.share-channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.share-channel-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  border-radius: 8px;
+  font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+}
+
+.share-whatsapp {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.share-instagram {
+  background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af);
+  color: #ffffff;
+}
+
+.share-sms {
+  background: #6AA5FF;
+  color: #ffffff;
+}
