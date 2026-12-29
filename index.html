@@ -23,7 +23,7 @@
       <!-- Scrapbook dashed stroke border matching envelope and card -->
       <div class="home-stitch" aria-hidden="true"></div>
 
-      <!-- Interactive & animated SVG layer aligned 1:1 with the 824x1834 design -->
+      <!-- Interactive & animated SVG layer aligned 1:1 with the centered 824x1834 artwork -->
       <svg
         class="overlay-svg"
         id="overlaySvg"
@@ -123,10 +123,16 @@
 
         <!-- Sparkle burst layer for interactive tap feedback -->
         <g id="sparklesGroup"></g>
-      </svg>
 
-      <!-- Missing text added as real HTML text -->
-      <p class="dear-text" id="dearText">Dear Friend</p>
+        <!-- "Dear Friend" text locked to the lined paper in SVG coordinates -->
+        <text
+          class="dear-text"
+          id="dearText"
+          x="485"
+          y="1505"
+          transform="rotate(-7.5 485 1505)"
+        >Dear Friend</text>
+      </svg>
 
       <!-- Initial full-page scrapbook scribble cover -->
       <div
@@ -334,7 +340,10 @@
         aria-label="Open message envelope"
         title="Open message"
       >
-        <span aria-hidden="true">✉</span>
+        <svg class="msg-trigger-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+          <path d="M 3.5 6 L 12 13 L 20.5 6" />
+        </svg>
       </button>
 
       <!-- Bottom secondary link button to create & send a wish to a friend -->

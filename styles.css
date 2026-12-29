@@ -11,7 +11,7 @@ html,
 body {
   width: 100%;
   height: 100%;
-  background-color: #241e19;
+  background-color: #ccbaa0;
   overflow: hidden;
   font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
 }
@@ -22,30 +22,19 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: #ccbaa0;
 }
 
-/* Mobile-first container strictly locked to 824x1834 across all screen sizes */
+/* Full device width & height; artwork stays centered at 100% height with no top/bottom crop */
 .card {
   position: relative;
-  width: min(100vw, calc(100dvh * (824 / 1834)));
-  height: min(100dvh, calc(100vw * (1834 / 824)));
-  aspect-ratio: 824 / 1834;
+  width: 100%;
+  height: 100dvh;
   container-type: inline-size;
   overflow: hidden;
   user-select: none;
   cursor: pointer;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-
-@media (max-width: 520px) {
-  html,
-  body {
-    background-color: #d3c4ac;
-  }
-
-  .card {
-    box-shadow: none;
-  }
+  background-color: #ccbaa0;
 }
 
 .bg-image {
@@ -169,26 +158,19 @@ body {
   }
 }
 
-/* "Dear Friend" text positioned cleanly below "Happy New Year" on all screen sizes */
+/* "Dear Friend" SVG text locked to lined paper coordinates */
 .dear-text {
-  position: absolute;
-  left: 58.5%;
-  top: 81.2%;
-  transform: rotate(-7.5deg);
-  transform-origin: left center;
   font-family: 'Sue Ellen Francisco', 'Segoe Print', cursive, sans-serif;
   font-weight: 400;
-  font-size: clamp(14px, 6.2cqw, 28px);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  color: #1e1815;
-  white-space: nowrap;
+  font-size: 54px;
+  letter-spacing: 1px;
+  fill: #1e1815;
   pointer-events: none;
   opacity: 0;
 }
 
 .card.revealed .dear-text {
-  animation: textFadeIn 0.9s ease-out 0.35s forwards;
+  animation: textFadeIn 0.9s ease-in-out 0.35s forwards;
 }
 
 /* Full-page scrapbook scribble cover */
@@ -292,21 +274,13 @@ body {
   }
 }
 
-@media (min-width: 521px) {
-  .dear-text {
-    font-size: clamp(20px, 3.1dvh, 32px);
-  }
-}
-
 @keyframes textFadeIn {
   from {
     opacity: 0;
-    transform: rotate(-7.5deg) translateY(6px);
   }
 
   to {
     opacity: 1;
-    transform: rotate(-7.5deg) translateY(0);
   }
 }
 
@@ -673,21 +647,19 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* Top-right message button (scaled proportionally inside border) */
+/* Top-right message button (bigger with bold SVG envelope stroke) */
 .msg-trigger-btn {
   position: absolute;
   top: 18px;
   right: 18px;
   z-index: 18;
-  width: clamp(36px, 11cqw, 46px);
-  height: clamp(36px, 11cqw, 46px);
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
   background: #fdf3dc;
-  border: 2px dashed rgba(75, 39, 48, 0.45);
+  border: 2.5px dashed rgba(75, 39, 48, 0.55);
   box-shadow: 0 6px 16px rgba(42, 26, 18, 0.25);
   color: #FF2E38;
-  font-size: clamp(16px, 5cqw, 22px);
-  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -696,6 +668,12 @@ body {
   pointer-events: none;
   transform: scale(0.75);
   transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+}
+
+.msg-trigger-icon {
+  width: 26px;
+  height: 26px;
+  display: block;
 }
 
 .card.revealed .msg-trigger-btn {

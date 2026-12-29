@@ -122,11 +122,21 @@
   }
 
   function spawnSparkles(clientX, clientY, count = 8, spread = 55) {
-    const rect = overlaySvg.getBoundingClientRect();
-    const scaleX = 824 / rect.width;
-    const scaleY = 1834 / rect.height;
-    const svgX = (clientX - rect.left) * scaleX;
-    const svgY = (clientY - rect.top) * scaleY;
+    const ctm = overlaySvg.getScreenCTM();
+    let svgX;
+    let svgY;
+    if (ctm) {
+      const pt = overlaySvg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const svgPt = pt.matrixTransform(ctm.inverse());
+      svgX = svgPt.x;
+      svgY = svgPt.y;
+    } else {
+      const rect = overlaySvg.getBoundingClientRect();
+      svgX = ((clientX - rect.left) * 824) / rect.width;
+      svgY = ((clientY - rect.top) * 1834) / rect.height;
+    }
     spawnSparkleAtSvg(svgX, svgY, count, spread);
   }
 
@@ -315,7 +325,7 @@
     if (popupTimerId) clearTimeout(popupTimerId);
     popupTimerId = setTimeout(() => {
       showEnvelopePopup();
-    }, 3000);
+    }, 5000);
   }
 
   function openEnvelopeSequence(clientX, clientY) {
